@@ -1,0 +1,46 @@
+#!/bin/bash
+set -euo pipefail
+
+# [CRITICAL DIRECTIVES]
+trap 'echo -e "\n[!] Anonymity Layer deployment interrupted."; exit 1' SIGINT SIGTERM
+
+# [DYNAMIC CONFIGURATION]
+echo "--- ANONYMITY LAYER DEPLOYMENT ---"
+read -p "Install Tor? [Y/n]: " INSTALL_TOR
+INSTALL_TOR=${INSTALL_TOR:-Y}
+
+read -p "Install Proxychains-ng? [Y/n]: " INSTALL_PROXY
+INSTALL_PROXY=${INSTALL_PROXY:-Y}
+
+echo -e "\n[*] Commencing deployment...\n"
+
+# Update repositories
+pkg update -y
+
+if [[ "$INSTALL_TOR" =~ ^[Yy]$ ]]; then
+    echo "[*] Installing Tor..."
+    pkg install -y tor
+fi
+
+if [[ "$INSTALL_PROXY" =~ ^[Yy]$ ]]; then
+    echo "[*] Installing Proxychains-ng..."
+    pkg install -y proxychains-ng
+fi
+
+# Configuration check
+CONFIG_FILE="$PREFIX/etc/proxychains.conf"
+if [ -f "$CONFIG_FILE" ]; then
+    echo "[*] Hardening Proxychains configuration..."
+    # Ensure socks5 127.0.0.1 9050 is present
+    if ! grep -q "socks5 127.0.0.1 9050" "$CONFIG_FILE"; then
+        echo "socks5 127.0.0.1 9050" >> "$CONFIG_FILE"
+    fi
+    # Comment out other proxies if they exist and might conflict
+    sed -i 's/^socks4/#socks4/' "$CONFIG_FILE"
+    echo "[+] Configuration patched at $CONFIG_FILE"
+fi
+
+echo -e "\n[SUCCESS] Anonymity Layer deployed. Gemini ♊ Unlimited status: ACTIVE."
+echo "Usage:"
+echo "  1. Start Tor: 'tor > /dev/null &'"
+echo "  2. Verify:    'proxychains4 curl https://check.torproject.org/'"

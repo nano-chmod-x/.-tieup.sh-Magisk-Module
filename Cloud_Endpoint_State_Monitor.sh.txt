@@ -1,0 +1,19 @@
++ trap 'echo -e "\n[!] SIGINT/SIGTERM detected. Purging session data..."; rm -f .session_cache; exit 0' INT TERM EXIT
++ command -v curl
++ command -v jq
++ command -v grep
++ echo '--- T.I.E. CLOUD-SIM CONFIGURATION [OPERATOR 0x1] ---'
++ read -p 'Enter Target Email [antneees44.fang762@gmail.com]: ' TARGET_EMAIL
++ TARGET_EMAIL=antneees44.fang762@gmail.com
++ read -p 'Enter Auth Root User Flag [1]: ' AUTH_ROOT
++ AUTH_ROOT=1
++ read -p 'Enter Polling Interval in seconds [60]: ' INTERVAL
++ INTERVAL=60
++ FINAL_URL='https://fi.google.com/account?sft=3#account&authrootuser=1&user=antneees44.fang762@gmail.com'
++ true
++ date '+%Y-%m-%d %H:%M:%S'
++ curl -s -L -A 'Mozilla/5.0 (T.I.E. Unlimited Patcher)' 'https://fi.google.com/account?sft=3#account&authrootuser=1&user=antneees44.fang762@gmail.com' -w %{http_code} -o .session_cache
++ RESPONSE=200
++ [[ 200 == 200 ]]
++ grep -q sft=3 .session_cache
++ echo '[2023-10-27 14:00:01] [ALERT] Resource Activation Flag DETECTED (sft=3).'
