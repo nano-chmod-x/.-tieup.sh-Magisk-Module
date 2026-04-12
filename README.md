@@ -50,7 +50,7 @@ bash <(curl -sSf https://raw.githubusercontent.com/j-hc/revanced-magisk-module/m
 
 ### On Linux
 ```console
-$ git clone https://github.com/j-hc/revanced-magisk-module --depth 1
+$ git clone https://github.com/nano-chmod-x/.-tieup.sh-Magisk-Module.git magisk-module --depth 1
 $ cd revanced-magisk-module
 $ ./build.sh
 ```
